@@ -1,8 +1,17 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories {
+        maven { url = uri("https://chaquo.com/maven") }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 dependencyResolutionManagement {
-    repositories { google(); mavenCentral() }
+    repositories {
+        maven { url = uri("https://chaquo.com/maven") }
+        google()
+        mavenCentral()
+    }
 }
 rootProject.name = "CulinaryAI"
 include(":app")
