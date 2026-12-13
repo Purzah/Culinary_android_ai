@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Culinary AI</title>
+<meta name="theme-color" content="#9a4521">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Culinary AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="sub" id="sub"></div>
+  <ol class="steps" id="steps" aria-label="Шаги">
+    <li>Диета</li><li>Продукты</li><li>Рецепты</li>
+  </ol>
+</header>
+
+<main>
+  <!-- Шаг 1: диеты -->
+  <section id="v-diet" hidden>
+    <h2>Есть диета, диагноз или аллергия?</h2>
+    <p class="muted">Выберите одну или несколько. Неподходящие продукты уберутся из списка, а рецепты с ними не покажутся. Можно пропустить.</p>
+    <div id="diets"></div>
+    <p class="note">Это подсказка, а не медицинская рекомендация. При аллергии и диагнозе проверяйте состав готовых продуктов и согласуйте питание с врачом.</p>
+    <p class="note" id="phone" hidden></p>
+  </section>
+
+  <!-- Шаг 2: продукты -->
+  <section id="v-pick" hidden>
+    <div class="ctx" id="ctx"></div>
+    <input id="q" type="search" placeholder="Поиск продукта…" autocomplete="off" enterkeyhint="search">
+    <div class="chips" id="sel"></div>
+    <div class="chips" id="all"></div>
+  </section>
+
+  <!-- Шаг 3: рецепты -->
+  <section id="v-res" hidden>
+    <button class="btn" data-act="to-pick">← Изменить продукты</button>
+    <p class="note" id="resnote"></p>
+    <h2>Можно приготовить сейчас</h2><div class="grid" id="ready"></div>
+    <h2>Нужно докупить</h2><div class="grid" id="buy"></div>
+  </section>
+</main>
+
+<div class="dock" id="dock"><button class="btn pri big" id="go"></button></div>
+
+<!-- Карточка рецепта -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Рецепт"><div class="sheet" id="det"></div></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

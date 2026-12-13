@@ -1,0 +1,710 @@
+[
+  {
+    "product_id": 1,
+    "name": "Абрикос"
+  },
+  {
+    "product_id": 2,
+    "name": "Авокадо"
+  },
+  {
+    "product_id": 3,
+    "name": "Ананас"
+  },
+  {
+    "product_id": 4,
+    "name": "Апельсин"
+  },
+  {
+    "product_id": 5,
+    "name": "Базилик"
+  },
+  {
+    "product_id": 6,
+    "name": "Баклажан"
+  },
+  {
+    "product_id": 7,
+    "name": "Банан"
+  },
+  {
+    "product_id": 8,
+    "name": "Баранина"
+  },
+  {
+    "product_id": 9,
+    "name": "Батон"
+  },
+  {
+    "product_id": 10,
+    "name": "Бедро куриное"
+  },
+  {
+    "product_id": 11,
+    "name": "Бекон"
+  },
+  {
+    "product_id": 12,
+    "name": "Белок яичный"
+  },
+  {
+    "product_id": 13,
+    "name": "Брокколи"
+  },
+  {
+    "product_id": 14,
+    "name": "Бульон"
+  },
+  {
+    "product_id": 15,
+    "name": "Ванилин"
+  },
+  {
+    "product_id": 16,
+    "name": "Ваниль"
+  },
+  {
+    "product_id": 17,
+    "name": "Ванильный сахар"
+  },
+  {
+    "product_id": 18,
+    "name": "Варенье"
+  },
+  {
+    "product_id": 19,
+    "name": "Вода"
+  },
+  {
+    "product_id": 20,
+    "name": "Вода минеральная"
+  },
+  {
+    "product_id": 21,
+    "name": "Гвоздика"
+  },
+  {
+    "product_id": 22,
+    "name": "Говядина"
+  },
+  {
+    "product_id": 23,
+    "name": "Голень куриная"
+  },
+  {
+    "product_id": 24,
+    "name": "Горбуша"
+  },
+  {
+    "product_id": 25,
+    "name": "Горошек зеленый"
+  },
+  {
+    "product_id": 26,
+    "name": "Горчица"
+  },
+  {
+    "product_id": 27,
+    "name": "Грейпфрут"
+  },
+  {
+    "product_id": 28,
+    "name": "Грибы"
+  },
+  {
+    "product_id": 29,
+    "name": "Грудка куриная"
+  },
+  {
+    "product_id": 30,
+    "name": "Груша"
+  },
+  {
+    "product_id": 31,
+    "name": "Джем"
+  },
+  {
+    "product_id": 32,
+    "name": "Дрожжи"
+  },
+  {
+    "product_id": 33,
+    "name": "Желток яичный"
+  },
+  {
+    "product_id": 34,
+    "name": "Закваска"
+  },
+  {
+    "product_id": 35,
+    "name": "Зелень"
+  },
+  {
+    "product_id": 36,
+    "name": "Зира"
+  },
+  {
+    "product_id": 37,
+    "name": "Зубатка"
+  },
+  {
+    "product_id": 38,
+    "name": "Изюм"
+  },
+  {
+    "product_id": 39,
+    "name": "Имбирь"
+  },
+  {
+    "product_id": 40,
+    "name": "Йогурт"
+  },
+  {
+    "product_id": 41,
+    "name": "Какао тертое"
+  },
+  {
+    "product_id": 42,
+    "name": "Какао-масло"
+  },
+  {
+    "product_id": 43,
+    "name": "Какао-порошок"
+  },
+  {
+    "product_id": 44,
+    "name": "Кальмар"
+  },
+  {
+    "product_id": 45,
+    "name": "Капуста белокочанная"
+  },
+  {
+    "product_id": 46,
+    "name": "Капуста пекинская"
+  },
+  {
+    "product_id": 47,
+    "name": "Кардамон"
+  },
+  {
+    "product_id": 48,
+    "name": "Карри"
+  },
+  {
+    "product_id": 49,
+    "name": "Картофель"
+  },
+  {
+    "product_id": 50,
+    "name": "Кетчуп"
+  },
+  {
+    "product_id": 51,
+    "name": "Кефир"
+  },
+  {
+    "product_id": 52,
+    "name": "Килька"
+  },
+  {
+    "product_id": 53,
+    "name": "Кинза"
+  },
+  {
+    "product_id": 54,
+    "name": "Клубника"
+  },
+  {
+    "product_id": 55,
+    "name": "Клюква"
+  },
+  {
+    "product_id": 56,
+    "name": "Консервы рыбные"
+  },
+  {
+    "product_id": 57,
+    "name": "Кориандр"
+  },
+  {
+    "product_id": 58,
+    "name": "Корица"
+  },
+  {
+    "product_id": 59,
+    "name": "Котлета"
+  },
+  {
+    "product_id": 60,
+    "name": "Кофе натуральный"
+  },
+  {
+    "product_id": 61,
+    "name": "Крабовые палочки"
+  },
+  {
+    "product_id": 62,
+    "name": "Крахмал"
+  },
+  {
+    "product_id": 63,
+    "name": "Креветки"
+  },
+  {
+    "product_id": 64,
+    "name": "Крупа гречневая"
+  },
+  {
+    "product_id": 65,
+    "name": "Крупа манная"
+  },
+  {
+    "product_id": 66,
+    "name": "Крупа перловая"
+  },
+  {
+    "product_id": 67,
+    "name": "Кукуруза"
+  },
+  {
+    "product_id": 68,
+    "name": "Кумин"
+  },
+  {
+    "product_id": 69,
+    "name": "Курага"
+  },
+  {
+    "product_id": 70,
+    "name": "Лазанья"
+  },
+  {
+    "product_id": 71,
+    "name": "Лимон"
+  },
+  {
+    "product_id": 72,
+    "name": "Лист лавровый"
+  },
+  {
+    "product_id": 73,
+    "name": "Листья салата"
+  },
+  {
+    "product_id": 74,
+    "name": "Лук зеленый"
+  },
+  {
+    "product_id": 75,
+    "name": "Лук красный"
+  },
+  {
+    "product_id": 76,
+    "name": "Лук репчатый"
+  },
+  {
+    "product_id": 77,
+    "name": "Лук-порей"
+  },
+  {
+    "product_id": 78,
+    "name": "Майонез"
+  },
+  {
+    "product_id": 79,
+    "name": "Майоран"
+  },
+  {
+    "product_id": 80,
+    "name": "Мак"
+  },
+  {
+    "product_id": 81,
+    "name": "Маргарин"
+  },
+  {
+    "product_id": 82,
+    "name": "Маслины"
+  },
+  {
+    "product_id": 83,
+    "name": "Масло оливковое"
+  },
+  {
+    "product_id": 84,
+    "name": "Масло подсолнечное"
+  },
+  {
+    "product_id": 85,
+    "name": "Масло растительное"
+  },
+  {
+    "product_id": 86,
+    "name": "Масло сливочное"
+  },
+  {
+    "product_id": 87,
+    "name": "Маца"
+  },
+  {
+    "product_id": 88,
+    "name": "Мед"
+  },
+  {
+    "product_id": 89,
+    "name": "Миндаль"
+  },
+  {
+    "product_id": 90,
+    "name": "Молоко"
+  },
+  {
+    "product_id": 91,
+    "name": "Молоко сгущенное"
+  },
+  {
+    "product_id": 92,
+    "name": "Морепродукты"
+  },
+  {
+    "product_id": 93,
+    "name": "Морковь"
+  },
+  {
+    "product_id": 94,
+    "name": "Мука пшеничная"
+  },
+  {
+    "product_id": 95,
+    "name": "Мука цельнозерновая"
+  },
+  {
+    "product_id": 96,
+    "name": "Мясо"
+  },
+  {
+    "product_id": 97,
+    "name": "Нут"
+  },
+  {
+    "product_id": 98,
+    "name": "Огурец"
+  },
+  {
+    "product_id": 99,
+    "name": "Огурец маринованный"
+  },
+  {
+    "product_id": 100,
+    "name": "Огурец соленый"
+  },
+  {
+    "product_id": 101,
+    "name": "Опята"
+  },
+  {
+    "product_id": 102,
+    "name": "Орех мускатный"
+  },
+  {
+    "product_id": 103,
+    "name": "Орехи"
+  },
+  {
+    "product_id": 104,
+    "name": "Паприка сладкая"
+  },
+  {
+    "product_id": 105,
+    "name": "Патиссон"
+  },
+  {
+    "product_id": 106,
+    "name": "Перец болгарский"
+  },
+  {
+    "product_id": 107,
+    "name": "Перец красный жгучий"
+  },
+  {
+    "product_id": 108,
+    "name": "Перец черный"
+  },
+  {
+    "product_id": 109,
+    "name": "Перец чили"
+  },
+  {
+    "product_id": 110,
+    "name": "Петрушка"
+  },
+  {
+    "product_id": 111,
+    "name": "Печень куриная"
+  },
+  {
+    "product_id": 112,
+    "name": "Печенье"
+  },
+  {
+    "product_id": 113,
+    "name": "Помидор"
+  },
+  {
+    "product_id": 114,
+    "name": "Помидоры черри"
+  },
+  {
+    "product_id": 115,
+    "name": "Порошок чесночный"
+  },
+  {
+    "product_id": 116,
+    "name": "Приправа"
+  },
+  {
+    "product_id": 117,
+    "name": "Пюре картофельное"
+  },
+  {
+    "product_id": 118,
+    "name": "Пюре овощное"
+  },
+  {
+    "product_id": 119,
+    "name": "Разрыхлитель теста"
+  },
+  {
+    "product_id": 120,
+    "name": "Редис"
+  },
+  {
+    "product_id": 121,
+    "name": "Рис"
+  },
+  {
+    "product_id": 122,
+    "name": "Розмарин"
+  },
+  {
+    "product_id": 123,
+    "name": "Рыба"
+  },
+  {
+    "product_id": 124,
+    "name": "Сало"
+  },
+  {
+    "product_id": 125,
+    "name": "Сахар"
+  },
+  {
+    "product_id": 126,
+    "name": "Сахар коричневый"
+  },
+  {
+    "product_id": 127,
+    "name": "Сахарная пудра"
+  },
+  {
+    "product_id": 128,
+    "name": "Свекла"
+  },
+  {
+    "product_id": 129,
+    "name": "Семена"
+  },
+  {
+    "product_id": 130,
+    "name": "Семечки тыквенные"
+  },
+  {
+    "product_id": 131,
+    "name": "Сироп кленовый"
+  },
+  {
+    "product_id": 132,
+    "name": "Сироп фруктовый"
+  },
+  {
+    "product_id": 133,
+    "name": "Сливки"
+  },
+  {
+    "product_id": 134,
+    "name": "Смесь перцев"
+  },
+  {
+    "product_id": 135,
+    "name": "Сметана"
+  },
+  {
+    "product_id": 136,
+    "name": "Смородина черная"
+  },
+  {
+    "product_id": 137,
+    "name": "Сода"
+  },
+  {
+    "product_id": 138,
+    "name": "Соевый соус"
+  },
+  {
+    "product_id": 139,
+    "name": "Сок"
+  },
+  {
+    "product_id": 140,
+    "name": "Сок апельсиновый"
+  },
+  {
+    "product_id": 141,
+    "name": "Сок лимонный"
+  },
+  {
+    "product_id": 142,
+    "name": "Сок яблочный"
+  },
+  {
+    "product_id": 143,
+    "name": "Соль"
+  },
+  {
+    "product_id": 144,
+    "name": "Соус"
+  },
+  {
+    "product_id": 145,
+    "name": "Специи"
+  },
+  {
+    "product_id": 146,
+    "name": "Сухари панировочные"
+  },
+  {
+    "product_id": 147,
+    "name": "Сыр голландский"
+  },
+  {
+    "product_id": 148,
+    "name": "Сыр мягкий"
+  },
+  {
+    "product_id": 149,
+    "name": "Сыр плавленый"
+  },
+  {
+    "product_id": 150,
+    "name": "Сыр сливочный"
+  },
+  {
+    "product_id": 151,
+    "name": "Сыр твердый"
+  },
+  {
+    "product_id": 152,
+    "name": "Сырок плавленый"
+  },
+  {
+    "product_id": 153,
+    "name": "Творог"
+  },
+  {
+    "product_id": 154,
+    "name": "Тимьян"
+  },
+  {
+    "product_id": 155,
+    "name": "Томаты вяленые"
+  },
+  {
+    "product_id": 156,
+    "name": "Тыква"
+  },
+  {
+    "product_id": 157,
+    "name": "Укроп"
+  },
+  {
+    "product_id": 158,
+    "name": "Уксус"
+  },
+  {
+    "product_id": 159,
+    "name": "Утка"
+  },
+  {
+    "product_id": 160,
+    "name": "Фарш индюшачий"
+  },
+  {
+    "product_id": 161,
+    "name": "Фарш куриный"
+  },
+  {
+    "product_id": 162,
+    "name": "Фасоль"
+  },
+  {
+    "product_id": 163,
+    "name": "Филе куриное"
+  },
+  {
+    "product_id": 164,
+    "name": "Фисташки"
+  },
+  {
+    "product_id": 165,
+    "name": "Хлеб"
+  },
+  {
+    "product_id": 166,
+    "name": "Цуккини"
+  },
+  {
+    "product_id": 167,
+    "name": "Черника"
+  },
+  {
+    "product_id": 168,
+    "name": "Чернослив"
+  },
+  {
+    "product_id": 169,
+    "name": "Чеснок"
+  },
+  {
+    "product_id": 170,
+    "name": "Шалфей"
+  },
+  {
+    "product_id": 171,
+    "name": "Шампиньоны"
+  },
+  {
+    "product_id": 172,
+    "name": "Шоколад молочный"
+  },
+  {
+    "product_id": 173,
+    "name": "Шоколад темный"
+  },
+  {
+    "product_id": 174,
+    "name": "Шпиг"
+  },
+  {
+    "product_id": 175,
+    "name": "Щавель"
+  },
+  {
+    "product_id": 176,
+    "name": "Яблоко"
+  },
+  {
+    "product_id": 177,
+    "name": "Яйцо куриное"
+  }
+]

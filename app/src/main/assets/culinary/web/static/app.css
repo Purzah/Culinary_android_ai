@@ -1,0 +1,94 @@
+:root{--bg:#fff8f5;--surf:#fff;--surf2:#f6ebe5;--on:#231a15;--muted:#6f5c52;--pri:#9a4521;--onpri:#fff;--pricont:#ffdbcd;--ok:#2e6b30;--okc:#d4f0cf;--warn:#8c4a00;--warnc:#ffdcbd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1a120e;--surf:#271d18;--surf2:#33261f;--on:#f1dfd7;--muted:#c4aca0;--pri:#ffb596;--onpri:#5a1c00;--pricont:#7b2e0d;--ok:#a3d69e;--okc:#1e4a20;--warn:#ffb877;--warnc:#5c3200;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--on);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit}
+a{color:var(--pri)}
+h2{margin:24px 0 8px;font-size:20px}
+.muted,.empty{color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin:16px 0 0}
+
+/* шапка и шаги */
+.top{max-width:1100px;margin:auto;padding:16px 24px 6px}
+.sub{color:var(--muted);font-size:15px}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.steps li{flex:1;font-size:12px;color:var(--muted);border-top:4px solid var(--surf2);padding-top:5px}
+.steps li.done{border-color:var(--pri);opacity:.55}
+.steps li.on{border-color:var(--pri);color:var(--on);font-weight:600}
+main{max-width:1100px;margin:auto;padding:0 24px calc(110px + env(safe-area-inset-bottom))}
+
+/* кнопки */
+.btn{background:var(--surf2);color:var(--on);border:0;border-radius:20px;padding:10px 18px;min-height:44px;cursor:pointer;font-size:15px}
+.btn.pri{background:var(--pri);color:var(--onpri)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.big{padding:14px 28px;border-radius:18px;font-size:16px;font-weight:600;box-shadow:0 4px 12px #0004}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;
+  padding:28px 24px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 55%)}
+.dock .btn{pointer-events:auto;min-width:280px}
+.icon-btn{border:0;background:var(--surf2);color:var(--on);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;flex:none}
+
+/* диеты */
+.dkind{margin:18px 0 8px;font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:10px}
+.dcard{display:block;width:100%;text-align:left;border:2px solid transparent;background:var(--surf);color:var(--on);
+  border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:0 1px 3px #0002}
+.dcard b{display:block}
+.dcard small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}
+.dcard .ex{font-size:12px;margin-top:6px}
+.dcard.on{border-color:var(--pri);background:var(--pricont)}
+
+/* продукты */
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:14px;color:var(--muted)}
+.pill{background:var(--pricont);color:var(--on);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.warnbox{flex-basis:100%;background:var(--warnc);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:14px}
+input[type=search]{-webkit-appearance:none;appearance:none;width:100%;padding:14px 18px;border-radius:28px;border:1px solid var(--muted);
+  background:var(--surf);color:var(--on);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--muted);background:var(--surf);color:var(--on);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--pricont);border-color:transparent;font-weight:600}
+
+/* карточки рецептов */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:16px}
+.card{background:var(--surf);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 1px 3px #0002;transition:transform .15s;display:block;width:100%;text-align:left;border:0;color:inherit;padding:0}
+.card:hover{transform:translateY(-2px)}
+.ph{aspect-ratio:4/3;background:var(--surf2) center/cover no-repeat}
+.cb{padding:12px 14px 16px}.cb h3{margin:0 0 6px;font-size:17px}
+.time{color:var(--muted);font-size:14px;margin-bottom:8px}
+.ing{display:flex;flex-wrap:wrap;gap:4px}.ing span{font-size:12px;padding:2px 8px;border-radius:6px}
+.have{background:var(--okc);color:var(--ok)}.miss{background:var(--warnc);color:var(--warn)}
+
+/* окно рецепта: по центру на компьютере, на весь экран на телефоне */
+.ov{position:fixed;inset:0;background:rgba(20,10,5,.55);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+.ov.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:100%;border-radius:22px;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 40px #0006}
+.sheet-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--surf2)}
+.sheet-top span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-body{padding:6px 24px calc(28px + env(safe-area-inset-bottom))}
+.sheet-body h2{margin-top:14px}
+.hero{width:100%;border-radius:16px;max-height:320px;object-fit:cover;margin-top:12px}
+ul.lines{padding-left:20px;margin:6px 0}
+
+/* шаги одной лентой */
+.feed{list-style:none;margin:10px 0 0;padding:0}
+.feed li{display:grid;grid-template-columns:36px 1fr;gap:14px;position:relative;padding-bottom:16px}
+.feed li::before{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--surf2)}
+.feed li:last-child::before{display:none}
+.num{width:36px;height:36px;border-radius:50%;background:var(--pri);color:var(--onpri);display:flex;align-items:center;justify-content:center;font-weight:700}
+.stxt{background:var(--surf);border-radius:16px;padding:14px 16px;font-size:17px;box-shadow:0 1px 3px #0002;min-width:0}
+.stxt p{margin:0;overflow-wrap:anywhere}
+.stxt img{display:block;width:100%;border-radius:12px;margin-top:12px}
+
+/* телефон */
+@media(max-width:640px){
+  .top{padding:12px 16px 4px}
+  main{padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+  .dock{padding-left:16px;padding-right:16px}.dock .btn{width:100%;min-width:0}
+  .ov{padding:0}
+  .sheet{max-width:none;height:100%;max-height:none;border-radius:0}
+  .sheet-body{padding-left:16px;padding-right:16px}
+  .stxt{font-size:16px}
+}
