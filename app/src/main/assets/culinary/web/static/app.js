@@ -17,7 +17,7 @@ async function api(url, opt) {
 const S = {
   view: 'diet', kinds: {}, diets: [], dietSel: new Set(),
   all: [], products: [], chosen: new Set(), removed: [],
-  details: {}, res: null, lan: null
+  details: {}, previews: {}, res: null, lan: null
 };
 const VIEWS = ['diet', 'pick', 'res'];
 const SUB = {
@@ -129,7 +129,7 @@ async function find() {
     grid('ready', r.ready_now, 'Нет рецептов, для которых хватает всех продуктов.');
     grid('buy', r.need_to_buy, 'Ничего не найдено.');
     nav('res');
-    [...r.ready_now, ...r.need_to_buy].forEach(x => load(x.recipe_id));
+    watchCards();
   } catch (e) {
     alert('Не удалось найти рецепты: ' + e.message);
   } finally {
@@ -157,10 +157,41 @@ function fetchDetails(id) {
   return S.details[id];
 }
 
-async function load(id) {
-  const d = await fetchDetails(id);
-  const ph = $('ph' + id); if (ph && d.image) { ph.style.backgroundImage = `url("${img(d.image)}")`; }
+/* Фото и время карточки грузим только для тех, что на экране и в двух рядах ниже. Шаги — только при открытии рецепта. */
+let io = null;
+const pending = new Map();   // карточка -> таймер: быстро пролистанные мимо карточки не запрашиваем
+
+function applyPreview(id, d) {
+  const ph = $('ph' + id); if (ph && d.image) ph.style.backgroundImage = `url("${img(d.image)}")`;
   const t = $('t' + id); if (t) t.textContent = fmt(d.minutes);
+}
+
+function loadPreview(id) {
+  if (S.previews[id]) return S.previews[id];
+  S.previews[id] = api('/api/preview/' + id).then(d => {
+    if (d.error) delete S.previews[id];   // нет связи — попробуем снова, когда карточка опять попадёт в зону
+    else applyPreview(id, d);
+    return d;
+  }).catch(() => { delete S.previews[id]; });
+  return S.previews[id];
+}
+
+function watchCards() {
+  if (io) io.disconnect();
+  pending.forEach(clearTimeout); pending.clear();
+  const cards = [...document.querySelectorAll('#ready .card, #buy .card')];
+  if (!cards.length) return;
+  const rowH = cards[0].offsetHeight + 16;   // высота карточки + отступ сетки
+  io = new IntersectionObserver(entries => entries.forEach(e => {
+    const card = e.target, id = Number(card.dataset.id);
+    if (e.isIntersecting) {
+      if (S.previews[id] || pending.has(card)) return;
+      pending.set(card, setTimeout(() => { pending.delete(card); io.unobserve(card); loadPreview(id); }, 200));
+    } else if (pending.has(card)) {
+      clearTimeout(pending.get(card)); pending.delete(card);
+    }
+  }), {rootMargin: `0px 0px ${2 * rowH}px 0px`});   // экран + два ряда вниз
+  cards.forEach(c => io.observe(c));
 }
 
 /* ---------- карточка рецепта ---------- */
@@ -170,6 +201,7 @@ async function openRecipe(id) {
   $('det').innerHTML = '<div class="sheet-body"><p>Загрузка…</p></div>';
   const d = await fetchDetails(id);
   if (!$('ov').classList.contains('open')) return;  // успели закрыть
+  if (!d.error) applyPreview(id, d);
   renderDet(d, id);
 }
 

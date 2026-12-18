@@ -5,9 +5,11 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.view.Gravity
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.TextView
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
 import java.io.File
@@ -15,16 +17,33 @@ import java.io.File
 class MainActivity : Activity() {
     private var web: WebView? = null
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val appDir = File(filesDir, "app")
-        copyProject(appDir)
-        if (!Python.isStarted()) Python.start(AndroidPlatform(this))
-        val port = Python.getInstance().getModule("android_entry")
-            .callAttr("start", appDir.absolutePath).toInt()
+        val label = TextView(this)
+        label.text = "Culinary AI\n\nЗагрузка базы рецептов…\nПри первом запуске это может занять до минуты."
+        label.textSize = 18f
+        label.gravity = Gravity.CENTER
+        label.setPadding(48, 48, 48, 48)
+        setContentView(label)
 
+        // Тяжёлую работу (копирование файлов, запуск Python, загрузка базы) делаем не в главном потоке
+        Thread {
+            try {
+                val appDir = File(filesDir, "app")
+                copyProject(appDir)
+                if (!Python.isStarted()) Python.start(AndroidPlatform(this))
+                val port = Python.getInstance().getModule("android_entry")
+                    .callAttr("start", appDir.absolutePath).toInt()
+                runOnUiThread { showWeb(port) }
+            } catch (e: Throwable) {
+                runOnUiThread { label.text = "Не удалось запустить приложение:\n\n${e.message}" }
+            }
+        }.start()
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun showWeb(port: Int) {
         val view = WebView(this)
         view.settings.javaScriptEnabled = true
         view.settings.domStorageEnabled = true // здесь запоминаются выбранные диеты
