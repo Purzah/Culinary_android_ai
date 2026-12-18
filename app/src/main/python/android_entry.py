@@ -29,6 +29,10 @@ def start(app_dir):
     if _port:
         return _port
     _unpack_catalog(app_dir)
+    if not os.path.exists(os.path.join(app_dir, "user_data", "catalog.json")) and \
+            not os.path.exists(os.path.join(app_dir, "recipes-2.txt")):
+        raise RuntimeError("Нет файла базы рецептов (catalog.json.gz не попал в приложение).\n"
+                           "Файлы в папке приложения: " + ", ".join(sorted(os.listdir(app_dir))))
     os.chdir(app_dir)
     sys.path.insert(0, app_dir)
     import main  # исходный main.py проекта, без изменений
