@@ -10,18 +10,26 @@ _port = None
 
 
 def _unpack_catalog(app_dir):
-    """База рецептов поставляется сжатой (catalog.json.gz): при первом запуске распаковываем её."""
-    gz = os.path.join(app_dir, "catalog.json.gz")
-    if not os.path.exists(gz):
-        return
+    """База рецептов лежит рядом с main.py как catalog.json.gz (при сборке Android может
+    переименовать её в catalog.json, поэтому проверяем содержимое файла, а не его имя)."""
     out_dir = os.path.join(app_dir, "user_data")
-    os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, "catalog.json")
-    tmp = out + ".tmp"
-    with gzip.open(gz, "rb") as src, open(tmp, "wb") as dst:
-        shutil.copyfileobj(src, dst)
-    os.replace(tmp, out)
-    os.remove(gz)
+    for name in ("catalog.json.gz", "catalog.json"):
+        src = os.path.join(app_dir, name)
+        if not os.path.exists(src):
+            continue
+        os.makedirs(out_dir, exist_ok=True)
+        tmp = out + ".tmp"
+        with open(src, "rb") as f:
+            packed = f.read(2) == b"\x1f\x8b"  # признак gzip-файла
+        if packed:
+            with gzip.open(src, "rb") as a, open(tmp, "wb") as b:
+                shutil.copyfileobj(a, b)
+        else:
+            shutil.copyfile(src, tmp)
+        os.replace(tmp, out)
+        os.remove(src)
+        return
 
 
 def start(app_dir):
@@ -31,7 +39,7 @@ def start(app_dir):
     _unpack_catalog(app_dir)
     if not os.path.exists(os.path.join(app_dir, "user_data", "catalog.json")) and \
             not os.path.exists(os.path.join(app_dir, "recipes-2.txt")):
-        raise RuntimeError("Нет файла базы рецептов (catalog.json.gz не попал в приложение).\n"
+        raise RuntimeError("Нет файла базы рецептов.\n"
                            "Файлы в папке приложения: " + ", ".join(sorted(os.listdir(app_dir))))
     os.chdir(app_dir)
     sys.path.insert(0, app_dir)
